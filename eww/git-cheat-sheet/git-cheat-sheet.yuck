@@ -1,0 +1,164 @@
+(defvar current-page "page2")
+(defvar current-page-index 0)
+(defpoll eww-config-path :interval "1s" "~/.config/bspwm/src/GitCheatSheetControl")
+
+(defwidget page1 [name text next]
+  (box :orientation "v" :halign "fill" :class "page1" :valign "fill" :space-evenly "false"
+    (label :class "page-title" :text text :halign "center" :valign "center")
+    (eventbox :cursor "pointer"
+    (button
+       :class "page-button"
+       :onclick "eww -c ~/.config/bspwm/eww update current-page-index=${next}" "󰐊"))
+  )
+)
+
+(defwidget page2 [name text next]
+  (box :orientation "v" :class "page2" :halign "fill" :valign "fill" :space-evenly "false"
+    (label :class "page-title" :text text :halign "center" :valign "center")
+
+    (eventbox :cursor "pointer"
+      (button :class "page-button"
+              :onclick "eww -c ~/.config/bspwm/eww update current-page-index=${next}"
+              "󰐊"))
+
+    ;; Контент страницы с паддингами через класс page2-content
+    (box :class "page2-content" :orientation "h" :spacing 20 :space-evenly "true"
+
+      ;; 1-я колонка
+      (box :orientation "v" :space-evenly "false" :spacing 1
+        (box :orientation "h" :space-evenly "true"
+          (label :class "category-bspwm" :xalign 0.5 :text "Bspwm")
+          (label :text ""))
+        (box :orientation "h" :space-evenly "true"
+          (label :class "keys" :xalign 0 :text "Keybindings")
+          (label :class "keys-alt" :xalign 1 :text "Alt + F1"))
+        (box :orientation "h" :space-evenly "true"
+          (label :class "keys" :xalign 0 :text "Restart BSPWM")
+          (label :class "keys-alt" :xalign 1 :text "Super + Alt + r"))
+        (box :orientation "h" :space-evenly "true"
+          (label :class "keys" :xalign 0 :text "Reload sxhkd daemon")
+          (label :class "keys-alt" :xalign 1 :text "Super + Esc"))
+        (box :orientation "h" :space-evenly "true"
+          (label :class "category-system" :xalign 0.5 :text "Base System")
+          (label :text ""))
+        (box :orientation "h" :space-evenly "true"
+          (label :class "keys" :xalign 0 :text "Terminal")
+          (label :class "keys-alt" :xalign 1 :text "Super + Enter"))
+        (box :orientation "h" :space-evenly "true"
+          (label :class "keys" :xalign 0 :text "Floating terminal")
+          (label :class "keys-alt" :xalign 1 :text "Super + Alt + Enter"))
+        (box :orientation "h" :space-evenly "true"
+          (label :class "keys" :xalign 0 :text "Menu Apps")
+          (label :class "keys-alt" :xalign 1 :text "Super + Space Bar"))
+        (box :orientation "h" :space-evenly "true"
+          (label :class "keys" :xalign 0 :text "Theme Selector")
+          (label :class "keys-alt" :xalign 1 :text "Alt + Space Bar"))
+        (box :orientation "h" :space-evenly "true"
+          (label :class "keys" :xalign 0 :text "Theme Editor app")
+          (label :class "keys-alt" :xalign 1 :text "Super + r"))
+        (box :orientation "h" :space-evenly "true"
+          (label :class "keys" :xalign 0 :text "Wallpaper Selector")
+          (label :class "keys-alt" :xalign 1 :text "Super + Alt + w"))
+        (box :orientation "h" :space-evenly "true"
+          (label :class "keys" :xalign 0 :text "Terminal selector")
+          (label :class "keys-alt" :xalign 1 :text "Super + Alt + t"))
+        (box :orientation "h" :space-evenly "true"
+          (label :class "category-workspaces" :xalign 0.5 :text "Workspaces")
+          (label :text ""))
+        (box :orientation "h" :space-evenly "true"
+          (label :class "keys" :xalign 0 :text "Switch workspaces")
+          (label :class "keys-alt" :xalign 1 :text "Super +  "))
+        (box :orientation "h" :space-evenly "true"
+          (label :class "keys" :xalign 0 :text "Switch specific workspace")
+          (label :class "keys-alt" :xalign 1 :text "Super + 1-9"))
+        (box :orientation "h" :space-evenly "true"
+          (label :class "keys" :xalign 0 :text "Rotate workspace")
+          (label :class "keys-alt" :xalign 1 :text "Ctrl + Tab"))
+        (box :orientation "h" :space-evenly "true"
+          (label :class "keys" :xalign 0 :text "")
+          (label :class "keys-alt" :xalign 1 :text ""))
+        (box :orientation "h" :space-evenly "true"
+          (label :class "keys" :xalign 0 :text "Send to other workspace")
+          (label :class "keys-alt" :xalign 1 :text "Super + Ctrl + 1-9"))
+        (box :orientation "h" :space-evenly "true"
+          (label :class "keys" :xalign 0 :text "Send & follow")
+          (label :class "keys-alt" :xalign 1 :text "Super + Ctrl +  "))
+        (box :orientation "h" :space-evenly "true"
+          (label :class "category-preselection" :xalign 0.5 :text "Preselection")
+          (label :text ""))
+        (box :orientation "h" :space-evenly "true"
+          (label :class "keys" :xalign 0 :text "Preselect direction")
+          (label :class "keys-alt" :xalign 1 :text "Super + Ctrl + {h,v}"))
+        (box :orientation "h" :space-evenly "true"
+          (label :class "keys" :xalign 0 :text "Cancel preselection")
+          (label :class "keys-alt" :xalign 1 :text "Super + Ctrl + q"))
+      ) ;; конец 1-й колонки
+
+      ;; 2-я колонка
+      (box :orientation "v" :space-evenly "false" :spacing 1
+        ;; ... твой список "Nodes", "Move/Resize", "Others" ...
+      )
+
+      ;; 3-я колонка
+      (box :orientation "v" :space-evenly "false" :spacing 1
+        ;; ... твой список "Dotfiles Apps", "Apps", "Power" ...
+      )
+    ) ;; конец .page2-content (h-контейнер колонок)
+  ))
+
+(defwidget page3 [name text next]
+  (box :orientation "v" :halign "fill" :class "page3" :valign "fill" :space-evenly "false"
+    (label :class "page-title" :text text :halign "center" :valign "center")
+     (eventbox :cursor "pointer"
+     (button
+       :class "page-button"
+       :onclick "eww -c ~/.config/bspwm/eww update current-page-index=${next}" "󰐊"))
+  )
+)
+
+(defwidget Gtop []
+  (box  :class ""
+        :orientation "v"
+        :spacing 0
+        :space-evenly "false"
+    (label  :class "Gtitle"
+            :xalign 0.5
+            :text " ██████ ██   ██ ███████  █████  ████████     ███████ ██   ██ ███████ ███████ ████████
+██      ██   ██ ██      ██   ██    ██        ██      ██   ██ ██      ██         ██
+██      ███████ █████   ███████    ██        ███████ ███████ █████   █████      ██
+██      ██   ██ ██      ██   ██    ██             ██ ██   ██ ██      ██         ██
+ ██████ ██   ██ ███████ ██   ██    ██        ███████ ██   ██ ███████ ███████    ██")
+    (label  :class "Gtitle-info"
+            :yalign 0
+            :text "(Press Alt + F1 to close this window)")
+
+  )
+)
+
+(defwidget git-cheat-sheet []
+    (scroll :hscroll  true :vscroll true
+        (box  :orientation "v" :class "git-cheat-sheet" :space-evenly "false"
+            (Gtop)
+            (my-pages)
+        )
+    )
+)
+
+(defwidget my-pages []
+  (stack :selected current-page-index
+    :homogeneous true
+    (page1 :name "page1" :text "Страница 1" :next 1)
+    (page2 :name "page2" :text "Страница 2" :next 2)
+    (page3 :name "page3" :text "Страница 3" :next 0))
+)
+
+(defwindow gsheet
+  :geometry (geometry :x "0%"
+                      :y "0%"
+                      :width "76%"
+                      :height "66%"
+                      :anchor "center")
+  :wm-ignore false
+  (my-pages)
+)
+

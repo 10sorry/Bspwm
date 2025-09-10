@@ -1,0 +1,6 @@
+#!/bin/sh
+
+EWW_PATH="$HOME/.config/bspwm/eww"
+page="page2"
+
+return $page
